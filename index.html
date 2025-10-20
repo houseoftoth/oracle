@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarot Oracle of House of Toth</title>
+    <style>
+        body { background: linear-gradient(to bottom, #000, #111); color: #fff; font-family: 'Courier New', monospace; text-align: center; padding: 20px; }
+        .oracle-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; max-width: 900px; margin: 0 auto; }
+        .square { width: 200px; height: 200px; border: 5px solid; border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00) 1; border-radius: 15px; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.4s, box-shadow 0.4s; font-weight: bold; text-transform: uppercase; }
+        .square:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(0, 255, 255, 0.9); }
+        .square::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.15), transparent); transform: rotate(45deg); animation: prism-rotate 12s linear infinite; }
+        @keyframes prism-rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; font-size: 1.5em; }
+        .symbol { font-size: 3em; color: #ffd700; display: block; }
+        .label { font-size: 0.9em; color: #eee; }
+        .prophecy { font-size: 0.85em; margin-top: 10px; color: #ccc; display: none; }
+        .square.revealed .prophecy { display: block; }
+        .square.revealed .symbol { font-size: 2em; }
+        button { background: linear-gradient(#ff00ff, #00ffff); color: #000; border: none; padding: 12px 24px; margin: 10px; cursor: pointer; font-size: 1.1em; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>The Tarot Oracle Unveiled</h1>
+    <p>Behold the deck—click to reveal prophecy, toggle modes for flux, shuffle for renewal.</p>
+    <div class="oracle-container" id="oracle"></div>
+    <button onclick="toggleMode()">Toggle Mode: Static / Random Flux</button>
+    <button onclick="shuffleDeck()">Shuffle Deck</button>
+
+    <script>
+        const symbols = [
+            { name: 'Lightning Bolt', emoji: '⚡' },
+            { name: 'Mercury', emoji: '☿' },
+            { name: 'Infinity Loop', emoji: '♾️' },
+            { name: 'Downward Triangle', emoji: '▽' },
+            { name: 'Upward Triangle', emoji: '△' },
+            { name: 'Phi', emoji: 'φ' },
+            { name: 'Fire Symbol', emoji: '🔥' },
+            { name: 'Theta-Chi Fusion', emoji: 'ΘX' },
+            { name: 'Infinity', emoji: '♾️' },
+            { name: 'Sun', emoji: '☉' },
+            { name: '11 Numerical', emoji: '11' },
+            { name: '12 Numerical', emoji: '12' },
+            { name: 'Double Star', emoji: '**' },
+            { name: 'Earth Cross', emoji: '⊕' },
+            { name: 'Psi', emoji: 'Ψ' },
+            { name: 'Pi', emoji: '∏' }
+        ];
+
+        const categories = ['events', 'technology', 'health', 'relationships', 'self-direction'];
+
+        const prophecies = {
+            events: ['Convergence reshapes worlds.', 'Thunder births alliances.', 'Doors open unforeseen.'],
+            technology: ['Circuits fuse wisdom.', 'Probabilities reveal breakthroughs.', 'Machines mirror souls.'],
+            health: ['Balance renews vitality.', 'Ailments dissolve healing.', 'Wellness forges resilience.'],
+            relationships: ['Harmony entwines bonds.', 'Unions co-create empathy.', 'Embrace evolves connections.'],
+            'self-direction': ['Purpose aligns compass.', 'Intent refines chaos.', 'Path illuminates probabilities.']
+        };
+
+        let randomMode = false;
+
+        function getRandomProphecy() {
+            const cat = categories[Math.floor(Math.random() * categories.length)];
+            const prop = prophecies[cat][Math.floor(Math.random() * prophecies[cat].length)];
+            return `In ${cat}: ${prop}`;
+        }
+
+        function createSquare(sym) {
+            const square = document.createElement('div');
+            square.classList.add('square');
+            const content = document.createElement('div');
+            content.classList.add('content');
+            content.innerHTML = `<div class="symbol">${sym.emoji}</div><div class="label">${sym.name}</div><div class="prophecy">Veiled</div>`;
+            square.appendChild(content);
+            square.addEventListener('click', () => {
+                square.classList.toggle('revealed');
+                if (square.classList.contains('revealed')) {
+                    content.querySelector('.prophecy').innerText = getRandomProphecy();
+                    if (randomMode) setTimeout(() => square.click(), 4000); // Flux in random mode
+                }
+            });
+            return square;
+        }
+
+        function shuffleDeck() {
+            const container = document.getElementById('oracle');
+            container.innerHTML = '';
+            const shuffled = [...symbols].sort(() => Math.random() - 0.5);
+            shuffled.forEach(sym => container.appendChild(createSquare(sym)));
+        }
+
+        function toggleMode() {
+            randomMode = !randomMode;
+            alert(`Mode toggled: ${randomMode ? 'Random Flux' : 'Static Revelation'}`);
+        }
+
+        shuffleDeck(); // Initial tarot layout
+    </script>
+</body>
+</html>
